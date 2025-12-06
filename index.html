@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edubro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2563eb;
+      margin-bottom: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 0.5rem;
+    }
+    button {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      background-color: #2563eb;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    .message {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <div class="logo">edubro</div>
+    <h2 id="title">Sign Up</h2>
+    <form id="form">
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Sign Up</button>
+    </form>
+    <p class="message" id="message"></p>
+  </div>
+
+  <script>
+    const correctEmail = "edubro2011@gmail.com";
+    const correctUser = "hari1234";
+    const correctPass = "edubrostartup";
+
+    const app = document.getElementById("app");
+    const form = document.getElementById("form");
+    const title = document.getElementById("title");
+    const message = document.getElementById("message");
+
+    let stage = "signup";
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (stage === "signup") {
+        const email = document.getElementById("email").value;
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+
+        if (email === correctEmail && user === correctUser && pass === correctPass) {
+          message.textContent = "✅ Sign-up successful! Please log in.";
+          title.textContent = "Sign In";
+          form.innerHTML = `
+            <input type="text" id="username" placeholder="Username" required />
+            <input type="password" id="password" placeholder="Password" required />
+            <button type="submit">Sign In</button>
+          `;
+          stage = "signin";
+        } else {
+          message.textContent = "❌ Sign-up failed! Please check details.";
+        }
+      } else if (stage === "signin") {
+        const userInput = document.getElementById("username").value;
+        const passInput = document.getElementById("password").value;
+
+        if (userInput === correctUser && passInput === correctPass) {
+          app.innerHTML = `
+            <div class="logo">edubro</div>
+            <h2>Welcome to Edubro 🎉</h2>
+            <button onclick="location.reload()">Log Out</button>
+          `;
+        } else {
+          message.textContent = "❌ Invalid login credentials!";
+        }
+      }
+    });
+  </script>
+</body>
+</html> 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edubro</title>
+  <style>
+    body{font-family:Arial, sans-serif;background:#f3f4f6;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+    .card{background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.08);width:100%;max-width:980px;margin:20px;padding:24px}
+    .brand{font-size:28px;font-weight:800;color:#2563eb;margin-bottom:6px}
+    .muted{color:#6b7280}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.grid{grid-template-columns:320px 1fr}}
+    .section{border:1px solid #e5e7eb;border-radius:12px;padding:16px}
+    .section h3{margin:0 0 12px 0}
+    input,select,button,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px;font-size:14px}
+    button{background:#2563eb;color:#fff;border:none;font-weight:700;cursor:pointer}
+    button:hover{background:#1d4ed8}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:4px 10px;margin:3px 6px 0 0;font-size:12px}
+    .list{max-height:160px;overflow:auto;border:1px dashed #e5e7eb;padding:8px;border-radius:10px}
+    .server-item{padding:8px;border-radius:8px;border:1px solid #e5e7eb;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+    .btn-secondary{background:#10b981}
+    .btn-danger{background:#ef4444}
+    .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #e5e7eb;border-radius:999px;padding:6px 10px}
+    .flex{display:flex;gap:10px;align-items:center}
+    .chatbox{height:200px;border:1px solid #e5e7eb;border-radius:10px;padding:8px;overflow:auto;background:#fafafa}
+    .msg{margin:6px 0}
+    .msg.you{font-weight:600}
+    .status{font-size:13px;color:#374151;margin-top:8px}
+    .timer{font-size:22px;font-weight:800;letter-spacing:1px}
+    .quiz{border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-top:10px}
+    .hidden{display:none}
+    .hr{height:1px;background:#e5e7eb;margin:12px 0}
+    /* Auth page center */
+    .center{max-width:420px;margin:auto}
+  </style>
+</head>
+<body>
+<div class="card" id="app">
+  <!-- AUTH -->
+  <div id="auth" class="center">
+    <div class="brand">edubro</div>
+    <h2 id="authTitle">Sign Up</h2>
+    <p class="muted" id="authHint">Create your account</p>
+    <form id="authForm">
+      <input id="email" type="email" placeholder="Email" value="edubro2011@gmail" required/>
+      <input id="user" type="text" placeholder="Username" value="hari1234" required/>
+      <input id="pass" type="password" placeholder="Password" value="edubrostartup" required/>
+      <button type="submit" style="margin-top:10px">Sign Up</button>
+    </form>
+    <div id="authMsg" class="status"></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dash" class="hidden">
+    <div class="flex" style="justify-content:space-between;margin-bottom:10px">
+      <div>
+        <div class="brand">edubro</div>
+        <div class="muted">Welcome to Edubro 🎉</div>
+      </div>
+      <div class="flex">
+        <span class="pill" id="activeUser">👤 hari1234</span>
+        <button class="btn-danger" id="logoutBtn">Log Out</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: create server / servers / friends -->
+      <div class="section">
+        <h3>🚀 Create a Server</h3>
+        <div class="row">
+          <input id="serverName" type="text" placeholder="Server name (e.g., Edubro Class A)"/>
+          <select id="gradeSelect">
+            <option value="">Choose grade…</option>
+          </select>
+        </div>
+        <div style="margin-top:8px">
+          <label class="muted">Subjects (multi-select):</label>
+          <select id="subjectSelect" multiple size="5" style="margin-top:6px"></select>
+        </div>
+        <button id="createServerBtn" style="margin-top:10px">Create Server</button>
+
+        <div class="hr"></div>
+        <h3>🗂️ Your Servers</h3>
+        <div id="servers" class="list"></div>
+
+        <div class="hr"></div>
+        <h3>👥 Add Friends</h3>
+        <div class="row">
+          <input id="friendName" type="text" placeholder="Friend name"/>
+          <select id="networkSelect">
+            <option>School</option>
+            <option>Tuition</option>
+            <option>Online</option>
+          </select>
+        </div>
+        <button id="addFriendBtn" style="margin-top:10px">Add Friend</button>
+
+        <div class="hr"></div>
+        <div class="row">
+          <div>
+            <h4>School</h4>
+            <div id="friendsSchool" class="list"></div>
+          </div>
+          <div>
+            <h4>Tuition</h4>
+            <div id="friendsTuition" class="list"></div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <h4>Online</h4>
+          <div id="friendsOnline" class="list"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: server details / syllabus / timer / quiz / chat -->
+      <div class="section">
+        <h3>📚 Server Control Center</h3>
+        <div id="serverDetail" class="muted">Select a server to manage sessions, syllabus, timer, quiz, and chat.</div>
+
+        <div id="serverPanel" class="hidden">
+          <div class="pill" id="serverMeta"></div>
+          <div style="margin-top:10px">
+            <label>Subject:</label>
+            <select id="activeSubject"></select>
+          </div>
+          <div style="margin-top:10px">
+            <label>Session:</label>
+            <select id="activeSession">
+              <option value="1">Session 1 (90:00)</option>
+              <option value="2">Session 2 (90:00)</option>
+            </select>
+          </div>
+
+          <div class="hr"></div>
+          <h4>Syllabus</h4>
+          <div id="syllabus" class="list"></div>
+
+          <div class="hr"></div>
+          <h4>⏱️ Timer</h4>
+          <div class="timer" id="timer">90:00</div>
+          <div class="flex" style="margin-top:8px">
+            <button id="startTimer">Start</button>
+            <button id="pauseTimer" class="btn-secondary">Pause</button>
+            <button id="resetTimer" class="btn-danger">Reset</button>
+          </div>
+          <div id="timerStatus" class="status"></div>
+
+          <div id="quiz" class="quiz hidden">
+            <h4>📝 Quiz</h4>
+            <div id="quizQ"></div>
+            <div id="quizOpts"></div>
+            <button id="nextQ" style="margin-top:8px">Next</button>
+            <div id="quizResult" class="status"></div>
+          </div>
+
+          <div class="hr"></div>
+          <h4>💬 Chat</h4>
+          <div id="chat" class="chatbox"></div>
+          <div class="flex" style="margin-top:6px">
+            <input id="chatInput" type="text" placeholder="Type a message..."/>
+            <button id="sendChat">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/** =========================
+ *  Mock Data: Grades, Subjects, Syllabus, Quiz
+ *  ========================= */
+const DATA = {
+  "Grade 6": {
+    subjects: ["Math", "Science", "English"],
+    syllabus: {
+      Math: [
+        "Numbers & Place Value",
+        "Fractions & Decimals",
+        "Ratio & Proportion",
+        "Basic Geometry"
+      ],
+      Science: [
+        "Living & Non-living",
+        "Electricity & Circuits",
+        "Light & Shadows",
+        "Water & Air"
+      ],
+      English: [
+        "Grammar Basics",
+        "Reading Comprehension",
+        "Creative Writing",
+        "Vocabulary Building"
+      ]
+    },
+    quiz: {
+      Math: [
+        {q:"LCM of 6 and 8?", a:["12","24","18","8"], c:1},
+        {q:"Right angle is ____ degrees.", a:["30","45","60","90"], c:3},
+        {q:"0.5 equals:", a:["1/5","1/2","2/5","5/10"], c:1}
+      ],
+      Science: [
+        {q:"A material that allows electricity to flow:", a:["Plastic","Rubber","Copper","Wood"], c:2},
+        {q:"Shadow forms when:", a:["Light passes through","No light source","Opaque object blocks light","Object emits light"], c:2},
+        {q:"Air is a:", a:["Compound","Mixture","Element","Metal"], c:1}
+      ],
+      English: [
+        {q:"Choose the noun: 'The boy runs fast.'", a:["boy","runs","fast","the"], c:0},
+        {q:"Synonym of 'happy':", a:["sad","joyful","angry","tired"], c:1},
+        {q:"Plural of 'child':", a:["childs","childes","children","childrens"], c:2}
+      ]
+    }
+  },
+  "Grade 7": {
+    subjects: ["Math", "Science", "English"],
+    syllabus: {
+      Math: ["Integers","Algebraic Expressions","Triangles","Data Handling"],
+      Science: ["Nutrition in Plants","Heat","Acids, Bases & Salts","Weather & Climate"],
+      English: ["Tenses","Active & Passive Voice","Reading Skills","Essay Writing"]
+    },
+    quiz: {
+      Math: [
+        {q:"Median of [2,3,9] is:", a:["2","3","5","9"], c:1},
+        {q:"Area of triangle = 1/2 × b × h ?", a:["True","False"], c:0},
+        {q:"Simplify: 2x + 3x:", a:["6x","5x","x^2","3x"], c:1}
+      ],
+      Science: [
+        {q:"Litmus turns red in:", a:["Base","Acid","Salt","Water"], c:1},
+        {q:"Heat travels in solids mainly by:", a:["Conduction","Convection","Radiation","All"], c:0},
+        {q:"Plants make food by:", a:["Respiration","Photosynthesis","Digestion","Transpiration"], c:1}
+      ],
+      English: [
+        {q:"Past tense of 'go':", a:["goed","went","gone","go"], c:1},
+        {q:"Passive of 'He eats food':", a:["Food is eaten by him","Food was eaten by he","Food eaten by him","Food is eat by him"], c:0},
+        {q:"Pick conjunction:", a:["quickly","and","beautiful","runs"], c:1}
+      ]
+    }
+  },
+  "Grade 8": {
+    subjects: ["Math", "Science", "English"],
+    syllabus: {
+      Math: ["Rational Numbers","Linear Equations","Mensuration","Exponents"],
+      Science: ["Cell Structure","Force & Pressure","Friction","Sound"],
+      English: ["Clauses","Reported Speech","Article Writing","Literature Analysis"]
+    },
+    quiz: {
+      Math: [
+        {q:"(2^3)×(2^2) =", a:["2^5","2^6","2^1","2^8"], c:0},
+        {q:"Area of rectangle 5×7:", a:["12","25","35","30"], c:2},
+        {q:"Solve x in x+5=12:", a:["5","6","7","12"], c:2}
+      ],
+      Science: [
+        {q:"Unit of force:", a:["Newton","Joule","Pascal","Watt"], c:0},
+        {q:"Friction is a ____ force.", a:["contact","non-contact","magnetic","electric"], c:0},
+        {q:"Sound needs:", a:["vacuum","no medium","a medium","light"], c:2}
+      ],
+      English: [
+        {q:"'He said he was fine' is:", a:["Direct speech","Reported speech","Question tag","Command"], c:1},
+        {q:"Main types of clauses are:", a:["1","2","3","4"], c:2},
+        {q:"Article usually includes:", a:["Title & body","Only title","Only body","None"], c:0}
+      ]
+    }
+  }
+};
+
+/** =========================
+ *  Auth (Sign-up -> Sign-in)
+ *  ========================= */
+const correct = { email:"edubro2011@gmail", user:"hari1234", pass:"edubrostartup" };
+const auth = document.getElementById("auth");
+const dash = document.getElementById("dash");
+const authTitle = document.getElementById("authTitle");
+const authHint = document.getElementById("authHint");
+const authMsg = document.getElementById("authMsg");
+const authForm = document.getElementById("authForm");
+
+let authStage = "signup";
+authForm.addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const email = document.getElementById("email")?.value || "";
+  const user = document.getElementById("user")?.value || "";
+  const pass = document.getElementById("pass")?.value || "";
+  if(authStage==="signup"){
+    if(email===correct.email && user===correct.user && pass===correct.pass){
+      authMsg.textContent = "✅ Sign-up successful! Please sign in.";
+      authTitle.textContent = "Sign In";
+      authHint.textContent = "Enter your credentials";
+      authForm.innerHTML = `
+        <input id="userIn" type="text" placeholder="Username" required/>
+        <input id="passIn" type="password" placeholder="Password" required/>
+        <button type="submit" style="margin-top:10px">Sign In</button>
+      `;
+      authStage="signin";
+    }else{
+      authMsg.textContent = "❌ Sign-up failed! Check details.";
+    }
+  }else{
+    const u = document.getElementById("userIn").value;
+    const p = document.getElementById("passIn").value;
+    if(u===correct.user && p===correct.pass){
+      auth.classList.add("hidden");
+      dash.classList.remove("hidden");
+      document.getElementById("activeUser").textContent = "👤 " + u;
+    }else{
+      authMsg.textContent = "❌ Invalid login credentials!";
+    }
+  }
+});
+document.getElementById("logoutBtn").addEventListener("click", ()=>location.reload());
+
+/** =========================
+ *  Populate grades & subjects
+ *  ========================= */
+const gradeSelect = document.getElementById("gradeSelect");
+const subjectSelect = document.getElementById("subjectSelect");
+Object.keys(DATA).forEach(g=>{
+  const opt = document.createElement("option");
+  opt.value = g; opt.textContent = g;
+  gradeSelect.appendChild(opt);
+});
+gradeSelect.addEventListener("change", ()=>{
+  subjectSelect.innerHTML = "";
+  const g = gradeSelect.value;
+  if(!g) return;
+  DATA[g].subjects.forEach(s=>{
+    const opt = document.createElement("option");
+    opt.value = s; opt.textContent = s;
+    subjectSelect.appendChild(opt);
+  });
+});
+
+/** =========================
+ *  Servers
+ *  ========================= */
+const serversDiv = document.getElementById("servers");
+const createServerBtn = document.getElementById("createServerBtn");
+const serverNameInput = document.getElementById("serverName");
+const serverDetail = document.getElementById("serverDetail");
+const serverPanel = document.getElementById("serverPanel");
+const serverMeta = document.getElementById("serverMeta");
+const activeSubjectSel = document.getElementById("activeSubject");
+const syllabusDiv = document.getElementById("syllabus");
+const timerEl = document.getElementById("timer");
+const timerStatus = document.getElementById("timerStatus");
+const startTimerBtn = document.getElementById("startTimer");
+const pauseTimerBtn = document.getElementById("pauseTimer");
+const resetTimerBtn = document.getElementById("resetTimer");
+const activeSessionSel = document.getElementById("activeSession");
+const chatBox = document.getElementById("chat");
+const chatInput = document.getElementById("chatInput");
+const sendChatBtn = document.getElementById("sendChat");
+
+let servers = []; // {id,name,grade,subjects:[],sessions:{[subject]:{1:{sec,done},2:{sec,done}}}, chat:[]}
+let currentServer = null;
+
+createServerBtn.addEventListener("click", ()=>{
+  const name = serverNameInput.value.trim();
+  const grade = gradeSelect.value;
+  const subjects = Array.from(subjectSelect.selectedOptions).map(o=>o.value);
+  if(!name || !grade || subjects.length===0){
+    alert("Please provide server name, grade, and select at least one subject.");
+    return;
+  }
+  const sessions = {};
+  subjects.forEach(s=>{
+    sessions[s] = {1:{sec:90*60, done:false}, 2:{sec:90*60, done:false}};
+  });
+  const srv = { id: Date.now(), name, grade, subjects, sessions, chat:[] };
+  servers.push(srv);
+  renderServers();
+  serverNameInput.value="";
+  subjectSelect.innerHTML="";
+  gradeSelect.value="";
+  alert("🚀 Server created!");
+});
+
+function renderServers(){
+  serversDiv.innerHTML = "";
+  servers.forEach(s=>{
+    const el = document.createElement("div");
+    el.className = "server-item";
+    el.innerHTML = `
+      <div>
+        <div><strong>${s.name}</strong></div>
+        <div class="muted">${s.grade}</div>
+        <div>${s.subjects.map(x=>`<span class="tag">${x}</span>`).join(" ")}</div>
+      </div>
+      <button data-id="${s.id}">Open</button>
+    `;
+    el.querySelector("button").addEventListener("click", ()=>openServer(s.id));
+    serversDiv.appendChild(el);
+  });
+}
+
+function openServer(id){
+  currentServer = servers.find(x=>x.id===id);
+  if(!currentServer) return;
+  serverDetail.classList.add("hidden");
+  serverPanel.classList.remove("hidden");
+  serverMeta.textContent = `${currentServer.name} • ${currentServer.grade}`;
+  // subjects
+  activeSubjectSel.innerHTML = "";
+  currentServer.subjects.forEach(s=>{
+    const opt = document.createElement("option");
+    opt.value = s; opt.textContent = s;
+    activeSubjectSel.appendChild(opt);
+  });
+  activeSubjectSel.selectedIndex = 0;
+  updateSyllabus();
+  resetTimerUI();
+  renderChat();
+}
+
+activeSubjectSel.addEventListener("change", ()=>{
+  updateSyllabus();
+  resetTimerUI();
+});
+
+function updateSyllabus(){
+  const g = currentServer.grade;
+  const subj = activeSubjectSel.value;
+  const list = (DATA[g]?.syllabus?.[subj]) || [];
+  syllabusDiv.innerHTML = list.map(t=>`<div>• ${t}</div>`).join("") || "<em>No syllabus found</em>";
+}
+
+/** =========================
+ *  Timer & Sessions
+ *  ========================= */
+let tick = null;
+function format(sec){
+  const m = Math.floor(sec/60).toString().padStart(2,"0");
+  const s = (sec%60).toString().padStart(2,"0");
+  return `${m}:${s}`;
+}
+function currentSessionObj(){
+  const subj = activeSubjectSel.value;
+  const ses = Number(activeSessionSel.value);
+  return currentServer.sessions[subj][ses];
+}
+function resetTimerUI(){
+  const ses = currentSessionObj();
+  timerEl.textContent = format(ses.sec);
+  timerStatus.textContent = `Session ${activeSessionSel.value} • 90 minutes per session`;
+}
+startTimerBtn.addEventListener("click", ()=>{
+  if(!currentServer) return;
+  if(tick) return; // already running
+  tick = setInterval(()=>{
+    const ses = currentSessionObj();
+    if(ses.sec>0){
+      ses.sec--; timerEl.textContent = format(ses.sec);
+    }else{
+      clearInterval(tick); tick=null;
+      if(!ses.done){
+        ses.done = true;
+        timerStatus.textContent = `Session ${activeSessionSel.value} finished. Launching quiz…`;
+        launchQuiz();
+      }
+    }
+  }, 1000);
+});
+pauseTimerBtn.addEventListener("click", ()=>{
+  if(tick){ clearInterval(tick); tick=null; timerStatus.textContent="Paused"; }
+});
+resetTimerBtn.addEventListener("click", ()=>{
+  if(!currentServer) return;
+  const subj = activeSubjectSel.value;
+  const sesNum = Number(activeSessionSel.value);
+  currentServer.sessions[subj][sesNum] = {sec:90*60, done:false};
+  if(tick){ clearInterval(tick); tick=null; }
+  resetTimerUI();
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("quizResult").textContent="";
+  timerStatus.textContent="Reset to 90:00";
+});
+activeSessionSel.addEventListener("change", resetTimerUI);
+
+/** =========================
+ *  Quiz
+ *  ========================= */
+const quizWrap = document.getElementById("quiz");
+const quizQ = document.getElementById("quizQ");
+const quizOpts = document.getElementById("quizOpts");
+const nextQBtn = document.getElementById("nextQ");
+const quizResult = document.getElementById("quizResult");
+let quizState = null;
+
+function launchQuiz(){
+  const g = currentServer.grade;
+  const subj = activeSubjectSel.value;
+  const pool = DATA[g]?.quiz?.[subj] || [];
+  if(pool.length===0){
+    quizWrap.classList.remove("hidden");
+    quizQ.textContent = "No quiz available for this subject.";
+    quizOpts.innerHTML = "";
+    nextQBtn.classList.add("hidden");
+    return;
+  }
+  quizState = {idx:0, score:0, q:pool};
+  quizWrap.classList.remove("hidden");
+  nextQBtn.classList.remove("hidden");
+  quizResult.textContent="";
+  renderQuizQ();
+}
+function renderQuizQ(){
+  const item = quizState.q[quizState.idx];
+  quizQ.textContent = `Q${quizState.idx+1}. ${item.q}`;
+  quizOpts.innerHTML = item.a.map((opt,i)=>`
+    <label style="display:block;margin:6px 0">
+      <input type="radio" name="qopt" value="${i}"/> ${opt}
+    </label>
+  `).join("");
+}
+nextQBtn.addEventListener("click", ()=>{
+  if(!quizState) return;
+  const sel = document.querySelector('input[name="qopt"]:checked');
+  if(!sel){ alert("Please choose an option."); return; }
+  const choice = Number(sel.value);
+  const item = quizState.q[quizState.idx];
+  if(choice === item.c) quizState.score++;
+  quizState.idx++;
+  if(quizState.idx >= quizState.q.length){
+    quizQ.textContent = "Quiz Completed!";
+    quizOpts.innerHTML = "";
+    nextQBtn.classList.add("hidden");
+    quizResult.textContent = `Score: ${quizState.score} / ${quizState.q.length}`;
+  }else{
+    renderQuizQ();
+  }
+});
+
+/** =========================
+ *  Chat
+ *  ========================= */
+function renderChat(){
+  chatBox.innerHTML = (currentServer.chat||[]).map(m=>{
+    return `<div class="msg ${m.who==='you'?'you':''}">${m.who==='you'?'You':'Friend'}: ${m.text}</div>`;
+  }).join("");
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+sendChatBtn.addEventListener("click", ()=>{
+  const t = chatInput.value.trim();
+  if(!t || !currentServer) return;
+  currentServer.chat.push({who:"you", text:t});
+  chatInput.value="";
+  renderChat();
+  // simple simulated reply
+  setTimeout(()=>{
+    currentServer.chat.push({who:"friend", text:"👍 Noted!"});
+    renderChat();
+  }, 800);
+});
+
+/** =========================
+ *  Friends (Networks)
+ *  ========================= */
+const addFriendBtn = document.getElementById("addFriendBtn");
+const friendName = document.getElementById("friendName");
+const networkSelect = document.getElementById("networkSelect");
+const friendsEls = {
+  School: document.getElementById("friendsSchool"),
+  Tuition: document.getElementById("friendsTuition"),
+  Online: document.getElementById("friendsOnline")
+};
+const friends = {School:[], Tuition:[], Online:[]};
+
+addFriendBtn.addEventListener("click", ()=>{
+  const name = friendName.value.trim();
+  const net = networkSelect.value;
+  if(!name){ alert("Enter a friend name"); return; }
+  friends[net].push(name);
+  friendName.value="";
+  renderFriends();
+});
+function renderFriends(){
+  Object.keys(friends).forEach(net=>{
+    friendsEls[net].innerHTML = friends[net].map(n=>`<div class="pill">👤 ${n}</div>`).join("");
+  });
+}
+</script>
+</body>
+</html>
+
